@@ -1,3 +1,5 @@
+require "fileutils"
+
 require "mjai/active_game"
 require "mjai/tcp_game_server"
 require "mjai/confidence_interval"
@@ -88,6 +90,7 @@ module Mjai
         
         def maybe_open(path, mode, &block)
           if path
+            FileUtils.mkdir_p(File.dirname(path))
             open(path, mode, &block)
           else
             yield(nil)
